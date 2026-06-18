@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CV Analyzer — SMARRTIF AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+    <div class="nav-links" id="navLinks">
+        <span id="navUser" class="nav-user" style="display:none"></span>
+        <button class="btn-nav" id="btnHistory"  onclick="loadHistory()" style="display:none">History</button>
+        <button class="btn-nav" id="btnLogout"   onclick="doLogout()" style="display:none">Logout</button>
+    </div>
+</nav>
+
+
+<div class="hero">
+    <h1>AI-Powered CV Analyzer</h1>
+    <p>Upload your CV + GitHub to get industry-standard scoring & recommendations</p>
+</div>
+
+<div class="container">
+    <div class="form-card">
+
+       
+        <div class="form-section">
+            <label class="section-label">📄 Upload CV (PDF)</label>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('cvFile').click()">
+                <span id="uploadText">Click to choose PDF file</span>
+                <input type="file" id="cvFile" accept=".pdf" onchange="onFileChange()">
+            </div>
+        </div>
+
+       
+        <div class="form-section">
+            <label class="section-label">🐙 GitHub Username</label>
+            <input type="text" id="githubInput" class="text-input" placeholder="e.g. torvalds">
+        </div>
+
+       
+        <div class="form-section">
+            <label class="section-label">💼 LinkedIn URL (optional)</label>
+            <input type="text" id="linkedinInput" class="text-input" placeholder="https://linkedin.com/in/yourname">
+        </div>
+
+        <button class="btn-analyze" onclick="runAnalysis()">🔍 Analyze My Profile</button>
+    </div>
+
+    
+    <div class="loading-card" id="loadingCard">
+        <div class="spinner"></div>
+        <p>Analyzing your profile... please wait</p>
+    </div>
+
+    
+    <div class="results-card" id="resultsCard">
+
+        
+        <div class="scores-row">
+            <div class="score-box">
+                <div class="score-num" id="overallScore">--</div>
+                <div class="score-lbl">Overall Score</div>
+            </div>
+            <div class="score-box">
+                <div class="score-num" id="cvScore">--</div>
+                <div class="score-lbl">CV Score</div>
+            </div>
+            <div class="score-box">
+                <div class="score-num" id="githubScore">--</div>
+                <div class="score-lbl">GitHub Score</div>
+            </div>
+        </div>
+
+       
+        <div class="section-card">
+            <h3>✅ Skills Found</h3>
+            <div class="tags" id="skillsFound"></div>
+        </div>
+        <div class="section-card">
+            <h3>⚠️ Missing Skills</h3>
+            <div class="tags missing" id="skillsMissing"></div>
+        </div>
+
+       
+        <div class="section-card">
+            <h3>📊 AI Analysis Report</h3>
+            <div class="ai-report" id="aiReport"></div>
+        </div>
+
+        
+        <div class="section-card">
+            <h3>🎯 Recommended Courses (SMARRTIF AI)</h3>
+            <div id="recommendations"></div>
+        </div>
+
+        <button class="btn-reset" onclick="resetForm()">🔄 Analyze Another Profile</button>
+    </div>
+
+   
+    <div class="history-card" id="historyCard" style="display:none">
+        <h2>📋 Your Analysis History</h2>
+        <div id="historyList"></div>
+        <button class="btn-reset" onclick="document.getElementById('historyCard').style.display='none'">Close</button>
+    </div>
+</div>
+
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+flask
+python-dotenv
+anthropic
+PyPDF2
+werkzeug
+gunicorn
+requests
+spacy
+nltk
+flask-sqlalchemy
+flask-login
+flask-bcrypt
+pymysql
+cryptography
