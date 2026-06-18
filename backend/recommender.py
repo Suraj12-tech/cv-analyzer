@@ -1,4 +1,3 @@
-# SMARRTIF AI services recommend karta hai based on skill gaps
 
 SMARRTIF_COURSES = {
     "python":          {"name": "Python Mastery Course",        "url": "https://smarrtifai.com"},

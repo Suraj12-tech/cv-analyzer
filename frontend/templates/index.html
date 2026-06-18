@@ -11,9 +11,6 @@
 
 <nav class="navbar">
     <div class="nav-links" id="navLinks">
-        <span id="navUser" class="nav-user" style="display:none"></span>
-        <button class="btn-nav" id="btnHistory"  onclick="loadHistory()" style="display:none">History</button>
-        <button class="btn-nav" id="btnLogout"   onclick="doLogout()" style="display:none">Logout</button>
     </div>
 </nav>
 
@@ -100,21 +97,6 @@
         <button class="btn-reset" onclick="resetForm()">🔄 Analyze Another Profile</button>
     </div>
 
-   
-    <div class="history-card" id="historyCard" style="display:none">
-        <h2>📋 Your Analysis History</h2>
-        <div id="historyList"></div>
-        <button class="btn-reset" onclick="document.getElementById('historyCard').style.display='none'">Close</button>
-    </div>
-</div>
-
-
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
-    <div class="modal" onclick="event.stopPropagation()">
-        <button class="modal-close" onclick="closeModal()">✕</button>
-        <div id="modalContent"></div>
-    </div>
-</div>
 
 <script src="/static/js/script.js"></script>
 </body>
